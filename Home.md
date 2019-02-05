@@ -14,7 +14,8 @@ function FormatJS() {
   if (0 < e.trim().length) {
     var t = js_beautify(e, {
       indent_size: 4,         // &lt;- Changed here. The default indent is 1, I consider this is not so beauty. :)
-      indent_char: ' '
+      indent_char: ' ',
+      "brace_style": "expand"
     });
     'actionscript' == viewname ? setOutputMsg('Beautify Action Script') :
     'csharpviewer' == viewname ? (setOutputMsg('Beautify C#'), t = (t = t.split('= >').join('=>')).split('> =').join('>=')) :
@@ -24,7 +25,7 @@ function FormatJS() {
   }
 }
 </pre>
-Beautify your C# code.
+Beautify your C# code. (It uses https://github.com/beautify-web/js-beautify.)
 
 2. Paste your code to the http://csharpindepth.com/CodeFormatterTool.aspx or https://tohtml.com/ as you prefer and format it.
 
